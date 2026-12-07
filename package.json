@@ -1,0 +1,8 @@
+{
+  "name": "estatic-ast",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Parte del compilador de Estatic (compiler/ast en estatic_ts)",
+  "repository": "https://github.com/realprosl/estatic-ast"
+}
