@@ -1,6 +1,6 @@
 // Closed syntax vocabulary. Text values remain stable at JSON/cache boundaries.
 
-export enum NodeKind { Invalid, ArrayBinding, ArrayLiteralExpression, ArrowFunctionExpression, AsExpression, AssignmentExpression, AwaitExpression, BinaryExpression, Binding, BlockStatement, BreakStatement, CallExpression, CaseClause, ClassDeclaration, ClassField, ClassMethod, CompoundAssignmentExpression, ContinueStatement, Decorator, DefaultClause, DeleteStatement, Discriminator, EnumDeclaration, EnumMember, ErrorNode, ExportAllDeclaration, ExportDefaultDeclaration, ExportNamedDeclaration, ExportSpecifier, ExpressionStatement, ForInStatement, ForOfStatement, ForStatement, FunctionDeclaration, GenericIdentifierExpression, IdentifierExpression, IfStatement, ImportDeclaration, ImportSpecifier, IndexExpression, InterfaceDeclaration, InterfaceField, InterfaceMethod, LiteralExpression, MemberCallExpression, MemberExpression, ModuleHeaderDeclaration, NamedArgumentExpression, NewExpression, ObjectBinding, ObjectLiteralExpression, ObjectProperty, Parameter, Program, RawCppExpression, ReturnStatement, SatisfiesExpression, SpreadElement, SwitchStatement, TemplateLiteralExpression, TemplatePart, TernaryExpression, TypeAliasDeclaration, TypeParameter, UnaryExpression, UnionDeclaration, UnionVariant, UsingDeclaration, VariableDeclaration, WhileStatement, UpdateExpression }
+export enum NodeKind { Invalid, ArrayBinding, ArrayLiteralExpression, ArrowFunctionExpression, AsExpression, AssignmentExpression, AwaitExpression, BinaryExpression, Binding, BlockStatement, BreakStatement, CallExpression, CaseClause, ClassDeclaration, ClassField, ClassMethod, CompoundAssignmentExpression, ContinueStatement, Decorator, DefaultClause, DeleteStatement, Discriminator, EnumDeclaration, EnumMember, ErrorNode, ExportAllDeclaration, ExportDefaultDeclaration, ExportNamedDeclaration, ExportSpecifier, ExpressionStatement, ForInStatement, ForOfStatement, ForStatement, FunctionDeclaration, GenericIdentifierExpression, IdentifierExpression, IfStatement, ImportDeclaration, ImportSpecifier, IndexExpression, InterfaceDeclaration, InterfaceField, InterfaceMethod, LiteralExpression, MemberCallExpression, MemberExpression, ModuleHeaderDeclaration, NamedArgumentExpression, NewExpression, ObjectBinding, ObjectLiteralExpression, ObjectProperty, Parameter, Program, RawCppExpression, ReturnStatement, SatisfiesExpression, SpreadElement, SwitchStatement, TemplateLiteralExpression, TemplatePart, TernaryExpression, TypeAliasDeclaration, TypeParameter, UnaryExpression, UnionDeclaration, UnionVariant, UsingDeclaration, VariableDeclaration, WhileStatement, UpdateExpression, ThrowStatement, TryStatement }
 export function nodeKindName(value: NodeKind): string {
   if (value == NodeKind.UpdateExpression) return "UpdateExpression";
   if (value == NodeKind.ArrayBinding) return "ArrayBinding";
@@ -72,6 +72,8 @@ export function nodeKindName(value: NodeKind): string {
   if (value == NodeKind.UsingDeclaration) return "UsingDeclaration";
   if (value == NodeKind.VariableDeclaration) return "VariableDeclaration";
   if (value == NodeKind.WhileStatement) return "WhileStatement";
+  if (value == NodeKind.TryStatement) return "TryStatement";
+  if (value == NodeKind.ThrowStatement) return "ThrowStatement";
   return "";
 }
 export function parseNodeKind(text: string): NodeKind {
@@ -145,10 +147,12 @@ export function parseNodeKind(text: string): NodeKind {
   if (text == "UsingDeclaration") return NodeKind.UsingDeclaration;
   if (text == "VariableDeclaration") return NodeKind.VariableDeclaration;
   if (text == "WhileStatement") return NodeKind.WhileStatement;
+  if (text == "TryStatement") return NodeKind.TryStatement;
+  if (text == "ThrowStatement") return NodeKind.ThrowStatement;
   return NodeKind.Invalid;
 }
 
-export enum EdgeRole { Invalid, Args, ArrayBindings, Binding, Bindings, Body, Clauses, Condition, Declaration, Decorators, DefaultValue, Discriminant, Discriminator, Elements, ElseBranch, Expression, Expressions, Fields, Increment, Index, Initializer, Iterable, Labels, Left, Members, Methods, Object, ObjectBindings, Operand, Params, Parts, Properties, Right, Specifiers, Statements, Target, ThenBranch, TypeParameters, Value, Variants }
+export enum EdgeRole { Invalid, Args, ArrayBindings, Binding, Bindings, Body, Clauses, Condition, Declaration, Decorators, DefaultValue, Discriminant, Discriminator, Elements, ElseBranch, Expression, Expressions, Fields, Increment, Index, Initializer, Iterable, Labels, Left, Members, Methods, Object, ObjectBindings, Operand, Params, Parts, Properties, Right, Specifiers, Statements, Target, ThenBranch, TypeParameters, Value, Variants, Handler, Finalizer }
 export function edgeRoleName(value: EdgeRole): string {
   if (value == EdgeRole.Args) return "args";
   if (value == EdgeRole.ArrayBindings) return "arrayBindings";
@@ -189,6 +193,8 @@ export function edgeRoleName(value: EdgeRole): string {
   if (value == EdgeRole.TypeParameters) return "typeParameters";
   if (value == EdgeRole.Value) return "value";
   if (value == EdgeRole.Variants) return "variants";
+  if (value == EdgeRole.Handler) return "handler";
+  if (value == EdgeRole.Finalizer) return "finalizer";
   return "";
 }
 export function parseEdgeRole(text: string): EdgeRole {
@@ -231,6 +237,8 @@ export function parseEdgeRole(text: string): EdgeRole {
   if (text == "typeParameters") return EdgeRole.TypeParameters;
   if (text == "value") return EdgeRole.Value;
   if (text == "variants") return EdgeRole.Variants;
+  if (text == "handler") return EdgeRole.Handler;
+  if (text == "finalizer") return EdgeRole.Finalizer;
   return EdgeRole.Invalid;
 }
 
