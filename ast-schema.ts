@@ -242,7 +242,7 @@ export function parseEdgeRole(text: string): EdgeRole {
   return EdgeRole.Invalid;
 }
 
-export enum AttributeKind { Invalid, Access, Alias, Anonymous, Async, Await, Callee, ClassName, Constraint, DeclaredType, Default, Exported, Field, Form, GeneratedColumn, GeneratedDefinition, GeneratedEndOffset, GeneratedExternal, GeneratedLine, GeneratedOffset, GeneratedOriginalName, GeneratedSource, Imported, IsAsync, IsStatic, Key, LiteralType, Local, Member, Method, Mutable, Name, Namespace, Operator, Optional, ParameterProperty, Pattern, Payload, Property, Raw, Readonly, ReturnType, SideEffect, Source, TargetType, Type, TypeArgument, TypeOnly, Underlying, Value, Variadic, VariadicTypeParameter, Prefix, Generator, Extends, Implements }
+export enum AttributeKind { Invalid, Access, Alias, Anonymous, Async, Await, Callee, ClassName, Constraint, DeclaredType, Default, Exported, Field, Form, GeneratedColumn, GeneratedDefinition, GeneratedEndOffset, GeneratedExternal, GeneratedLine, GeneratedOffset, GeneratedOriginalName, GeneratedSource, Imported, IsAsync, IsStatic, Key, LiteralType, Local, Member, Method, Mutable, Name, Namespace, Operator, Optional, ParameterProperty, Pattern, Payload, Property, Raw, Readonly, ReturnType, SideEffect, Source, TargetType, Type, TypeArgument, TypeOnly, Underlying, Value, Variadic, VariadicTypeParameter, Prefix, Generator, Extends, Implements, Abstract, Override }
 export function attributeKindName(value: AttributeKind): string {
   if (value == AttributeKind.Prefix) return "prefix";
   if (value == AttributeKind.Generator) return "generator";
@@ -299,6 +299,8 @@ export function attributeKindName(value: AttributeKind): string {
   if (value == AttributeKind.VariadicTypeParameter) return "variadicTypeParameter";
   if (value == AttributeKind.Extends) return "extends";
   if (value == AttributeKind.Implements) return "implements";
+  if (value == AttributeKind.Abstract) return "abstract";
+  if (value == AttributeKind.Override) return "override";
   return "";
 }
 export function parseAttributeKind(text: string): AttributeKind {
@@ -357,6 +359,8 @@ export function parseAttributeKind(text: string): AttributeKind {
   if (text == "variadicTypeParameter") return AttributeKind.VariadicTypeParameter;
   if (text == "extends") return AttributeKind.Extends;
   if (text == "implements") return AttributeKind.Implements;
+  if (text == "abstract") return AttributeKind.Abstract;
+  if (text == "override") return AttributeKind.Override;
   return AttributeKind.Invalid;
 }
 
